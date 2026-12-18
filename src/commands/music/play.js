@@ -5,9 +5,7 @@ export default {
   data: new SlashCommandBuilder()
     .setName('play')
     .setDescription('Search for music and add it to the player.')
-    .addStringOption(option =>
-      option.setName('query').setDescription('Song name or supported URL').setRequired(true)
-    ),
+    .addStringOption(option => option.setName('query').setDescription('Song name or supported URL').setRequired(true)),
   async execute(interaction) {
     const voiceChannel = interaction.member.voice?.channel;
     if (!voiceChannel) {
@@ -37,9 +35,6 @@ export default {
           selfMute: false,
           volume: 80
         });
-      } else {
-        player.voiceChannelId = voiceChannel.id;
-        player.textChannelId = interaction.channelId;
       }
 
       if (!player.connected) await player.connect();
@@ -50,7 +45,7 @@ export default {
       }
 
       const tracks = result.loadType === 'playlist' ? result.tracks : [result.tracks[0]];
-      await player.queue.add(tracks);
+      for (const track of tracks) await player.queue.add(track);
       if (!player.playing && !player.paused) await player.play();
 
       const first = tracks[0];
