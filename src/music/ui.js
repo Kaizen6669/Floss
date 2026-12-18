@@ -27,9 +27,7 @@ export function buildPlayerEmbed(player, track = getCurrentTrack(player)) {
   const embed = new EmbedBuilder()
     .setColor(FLOSS_COLOR)
     .setTitle('FLOSS • Now Playing')
-    .setDescription(track
-      ? `[**${track.info.title}**](${track.info.uri})`
-      : 'Nothing is currently playing.')
+    .setDescription(track ? `[**${track.info.title}**](${track.info.uri})` : 'Nothing is currently playing.')
     .addFields(
       { name: 'Artist', value: track?.info?.author || 'Unknown', inline: true },
       { name: 'Duration', value: track?.info?.isStream ? 'LIVE' : formatDuration(track?.info?.length), inline: true },
@@ -47,7 +45,6 @@ export function buildPlayerEmbed(player, track = getCurrentTrack(player)) {
 export function buildPlayerControls(player) {
   const paused = Boolean(player?.paused);
   return new ActionRowBuilder().addComponents(
-    new ButtonBuilder().setCustomId('floss:previous').setLabel('Previous').setStyle(ButtonStyle.Secondary),
     new ButtonBuilder().setCustomId('floss:toggle').setLabel(paused ? 'Resume' : 'Pause').setStyle(ButtonStyle.Primary),
     new ButtonBuilder().setCustomId('floss:skip').setLabel('Skip').setStyle(ButtonStyle.Secondary),
     new ButtonBuilder().setCustomId('floss:stop').setLabel('Stop').setStyle(ButtonStyle.Danger)
@@ -55,8 +52,5 @@ export function buildPlayerControls(player) {
 }
 
 export function buildNowPlayingPayload(player) {
-  return {
-    embeds: [buildPlayerEmbed(player)],
-    components: [buildPlayerControls(player)]
-  };
+  return { embeds: [buildPlayerEmbed(player)], components: [buildPlayerControls(player)] };
 }
