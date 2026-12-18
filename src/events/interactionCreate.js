@@ -26,13 +26,6 @@ export default {
           case 'floss:stop':
             await player.destroy();
             return interaction.update({ content: 'Playback stopped. FLOSS left the voice channel.', embeds: [], components: [] });
-          case 'floss:previous':
-            if (!player.queue.previous?.length) {
-              return interaction.reply({ content: 'There is no previous track available.', flags: MessageFlags.Ephemeral });
-            }
-            await player.queue.add(player.queue.previous.at(-1), 0);
-            await player.skip();
-            return interaction.update(buildNowPlayingPayload(player));
           default:
             return interaction.reply({ content: 'Unknown player control.', flags: MessageFlags.Ephemeral });
         }
@@ -46,13 +39,9 @@ export default {
     }
 
     if (!interaction.isChatInputCommand()) return;
-
     const command = client.commands.get(interaction.commandName);
     if (!command) {
-      await interaction.reply({
-        content: 'That command is not available right now.',
-        flags: MessageFlags.Ephemeral
-      }).catch(() => {});
+      await interaction.reply({ content: 'That command is not available right now.', flags: MessageFlags.Ephemeral }).catch(() => {});
       return;
     }
 
@@ -60,10 +49,7 @@ export default {
       await command.execute(interaction, client);
     } catch (error) {
       console.error(`Command /${interaction.commandName} failed:`, error);
-      const payload = {
-        content: 'An unexpected error occurred while running this command.',
-        flags: MessageFlags.Ephemeral
-      };
+      const payload = { content: 'An unexpected error occurred while running this command.', flags: MessageFlags.Ephemeral };
       if (interaction.replied || interaction.deferred) await interaction.followUp(payload).catch(() => {});
       else await interaction.reply(payload).catch(() => {});
     }
