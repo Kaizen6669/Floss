@@ -1,0 +1,21 @@
+{
+  "name": "floss",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A modular multipurpose Discord bot.",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "deploy": "node src/deploy-commands.js",
+    "check": "node --check src/index.js && node --check src/deploy-commands.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0"
+  }
+}
