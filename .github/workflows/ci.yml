@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   validate:
-    name: Syntax and tests
+    name: Syntax, command schemas and tests
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -31,6 +31,9 @@ jobs:
 
       - name: Check JavaScript syntax
         run: npm run check
+
+      - name: Validate slash command definitions
+        run: npm run validate:commands
 
       - name: Run automated tests
         run: npm test
