@@ -2,6 +2,7 @@ import { Events } from 'discord.js';
 import { config } from './config.js';
 import { createClient } from './core/client.js';
 import { logger } from './core/logger.js';
+import { closeDatabase } from './database/pool.js';
 import { loadCommands, loadEvents } from './core/loader.js';
 import { createLavalinkManager, initializeLavalink } from './music/lavalink.js';
 import { startHealthServer } from './web/health.js';
@@ -47,6 +48,7 @@ async function shutdown(signal, exitCode = 0) {
   forceExit.unref();
   try {
     await client.destroy();
+    await closeDatabase();
     await new Promise((resolve) => healthServer.close(resolve));
     logger.info('PROCESS', 'Shutdown completed');
     process.exitCode = exitCode;
