@@ -14,8 +14,10 @@ export async function createVoteSession({ guildId, commandName, initiatorId, req
     );
     const session = result.rows[0];
     await client.query('INSERT INTO command_vote_ballots (session_id, user_id) VALUES ($1, $2)', [session.id, initiatorId]);
+    const passed = requiredVotes <= 1;
+    if (passed) await client.query('UPDATE command_vote_sessions SET completed_at = NOW() WHERE id = $1', [session.id]);
     await client.query('COMMIT');
-    return { ...session, voteCount: 1, passed: requiredVotes <= 1 };
+    return { ...session, voteCount: 1, passed };
   } catch (error) { await client.query('ROLLBACK'); throw error; }
   finally { client.release(); }
 }
