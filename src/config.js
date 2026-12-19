@@ -35,5 +35,7 @@ export const config = Object.freeze({
   guildId: process.env.GUILD_ID?.trim() || null,
   port,
   logLevel: process.env.LOG_LEVEL?.trim().toLowerCase() || 'info',
+  databaseUrl: process.env.DATABASE_URL?.trim() || null,
+  databaseSsl: process.env.DATABASE_SSL?.trim().toLowerCase() === 'true',
   lavalink: Object.freeze({ nodes: Object.freeze(nodes) })
 });
