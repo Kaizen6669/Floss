@@ -12,7 +12,8 @@
     "dev": "node --watch src/index.js",
     "deploy": "node src/deploy-commands.js",
     "check": "find src test -type f -name '*.js' -exec node --check {} \\;",
-    "test": "node --test"
+    "test": "node --test",
+    "validate:commands": "node src/validate-commands.js"
   },
   "dependencies": {
     "discord.js": "^14.28.1",
